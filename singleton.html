@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+
+  <script>
+    class Singleton {
+
+      constructor() {
+        if (!Singleton.instance) {
+          Singleton.instance = this;
+          Singleton.counter = 0;
+        }
+
+        Singleton.counter++;
+        return Singleton.instance;
+      }
+
+      getCounter() {
+        return Singleton.counter;
+      }
+    }
+
+    s1 = new Singleton();
+    console.log(s1.getCounter());
+    s2 = new Singleton();
+    console.log(s2.getCounter());
+    s3 = new Singleton();
+    console.log(s3.getCounter());
+
+
+  </script>
+</body>
+
+</html>

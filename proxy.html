@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    function Country() {
+      this.getCountry = function (type) {
+        if (type === "egypt") {
+          return "Egypt"
+        } else {
+          return type
+        }
+      }
+    }
+    function proxyCountries() {
+      let country = new Country();
+      let cache = {}
+      return {
+        getCountry: function (type) {
+          if (!cache[type]) {
+            cache[type] = country.getCountry(type)
+          }
+          console.log(cache[type]);
+          return cache[type]
+        }
+      }
+    }
+
+    let proxy = new proxyCountries()
+    proxy.getCountry("egypt")
+    proxy.getCountry("spain")
+    proxy.getCountry("brazel")
+  </script>
+</body>
+
+</html>

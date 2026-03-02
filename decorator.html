@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    function Teacher(name) {
+      this.name = name;
+      this.display = function () {
+        console.log(this.name);
+      }
+    }
+
+    function TeachherSalary(teacher, salary) {
+      this.name = teacher.name;
+      this.salary = salary;
+      this.display = function () {
+        console.log(this.name, this.salary);
+      }
+    }
+    function TeachherNationality(teacher, teacherSalary, nationality) {
+      this.name = teacher.name;
+      this.salary = teacherSalary.salary;
+      this.nationality = nationality;
+      this.display = function () {
+        console.log(this.name, this.salary, this.nationality);
+      }
+    } function TeachherStreet(teacher, teacherSalary, teacherNationality, street) {
+      this.name = teacher.name;
+      this.salary = teacherSalary.salary;
+      this.nationality = teacherNationality.nationality;
+      this.street = street;
+      this.display = function () {
+        console.log(this.name, this.salary, this.nationality, this.street);
+      }
+    }
+    let teacher = new Teacher("Ahmed");
+    teacher.display();
+    let teacher_salary = new TeachherSalary(teacher, "10000");
+    teacher_salary.display();
+    let teacher_nationality = new TeachherNationality(teacher, teacher_salary, "Egyption");
+    teacher_nationality.display();
+    let teacher_street = new TeachherStreet(teacher, teacher_salary, teacher_nationality, "omar Eb ElKhatab");
+    teacher_street.display();
+
+  </script>
+</body>
+
+</html>

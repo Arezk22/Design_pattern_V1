@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+
+  <script>
+
+    function Document(header, footer, pages, text) { //constructor fun
+      this.header = header;
+      this.footer = footer;
+      this.pages = pages;
+      this.text = text;
+      this.display = function () {
+        console.log(this.header, this.footer, this.pages, this.text);
+      }
+    }
+
+    function DocumentPrototype(proto) {
+      this.clone = function () {
+        let document = new Document(); // composition relationship [change ref]
+        document.header = proto.header;
+        document.footer = proto.footer;
+        document.pages = proto.pages;
+        document.text = proto.text;
+        return document;
+      }
+    }
+
+    let d1 = new Document("Header", "footer", "pages", "text")
+    let proto = new DocumentPrototype(d1)
+    let recievedStu = proto.clone();
+    recievedStu.display();
+  </script>
+</body>
+
+</html>

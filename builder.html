@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    function Pizza() { // hidden code
+      // https://smartmouthfoods.com/pizza-builder/
+
+      this.sauce = "marinara";
+      this.cheese = "mozzarela";
+      this.toppings = "ham";
+      this.run = function () {
+        console.log(this.sauce);
+        console.log(this.cheese);
+        console.log(this.toppings);
+
+      };
+    }
+
+    function PizzaMediator() {
+      this.step1 = function () {
+        this.pizza = new Pizza(); // composition relationship
+      };
+      this.get = function () {
+        return this.pizza;
+      };
+    }
+
+    function Builder() {
+      this.construct = function (obj) {
+        obj.step1();
+        return obj.get();
+      };
+    }
+
+    let mediator = new PizzaMediator()
+    let builder = new Builder()
+    let pizza = builder.construct(mediator)
+    pizza.run()
+  </script>
+</body>
+
+</html>
